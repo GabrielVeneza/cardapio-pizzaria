@@ -192,5 +192,5 @@ export const shop = {
   /** número que recebe os pedidos (só dígitos, com DDI). Vazio = o WhatsApp pede para escolher o contato. */
   whatsapp: '',
   pickupMinutes: [20, 30] as [number, number],
-  author: { name: 'Gabriel Oliveira', url: 'https://github.com/GabrielVeneza' },
+  author: { name: 'Gabriel Oliveira', url: 'https://portfolio-lime-nine-54.vercel.app' },
 }

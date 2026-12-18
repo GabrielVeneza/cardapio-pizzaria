@@ -41,7 +41,7 @@ Mobile-first; desktop must also work. Orders go out through a `wa.me` link with 
 ## Brand Commitments
 
 - Fictional pizzeria; name and menu are authored for the demo, never presented as a real business.
-- Footer credit to Gabriel Oliveira (portfolio link).
+- Footer credit to Gabriel Oliveira (https://portfolio-lime-nine-54.vercel.app).
 
 ## Evidence on Hand
 
