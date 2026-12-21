@@ -12,7 +12,8 @@ Direção escolhida pelo dono: o padrão da categoria (cardápio de delivery no 
 Figtree Variable (self-hosted via @fontsource). Títulos 800, rótulos 700, corpo 400/500. Números com `tabular-nums`.
 
 ## Componentes
-- Item do cardápio: cartão branco, nome + selo, descrição em 2 linhas, preço; desenho da pizza em SVG (sem fotos) à direita. Esgotado fica cinza e desabilitado.
+- Item do cardápio: cartão branco, nome + selo, descrição em 2 linhas, preço; foto real da pizza vista de cima, recortada em círculo, à direita. Meio a meio mostra metade de cada foto. Esgotado fica cinza e desabilitado.
+- Fotos: Wikimedia Commons (CC0, CC BY, CC BY-SA), com autor e licença no rodapé (`src/data/credits.ts`). Capa: forno a lenha.
 - Navegação de categorias fixa no topo com scrollspy; busca em pílula.
 - Sheet: `<dialog>` que sobe de baixo no celular e abre centralizado no desktop.
 - Sacola: barra fixa no celular; coluna lateral fixa a partir de 1024px.

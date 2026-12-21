@@ -6,8 +6,6 @@
 
 export type SizeId = 'broto' | 'media' | 'grande'
 
-export type Topping = { color: string; shape: 'dot' | 'leaf' | 'slice' | 'strip' }
-
 export type Item = {
   id: string
   category: CategoryId
@@ -17,8 +15,8 @@ export type Item = {
   prices?: Record<SizeId, number>
   price?: number
   tag?: 'Mais pedida' | 'Nova' | 'Vegetariana'
-  /** cores da arte da pizza (desenho, não foto) */
-  art?: { sauce: string; cheese: string; toppings: Topping[] }
+  /** foto da pizza vista de cima (créditos em data/credits.ts) */
+  photo?: string
 }
 
 export type CategoryId = 'salgadas' | 'especiais' | 'doces' | 'bebidas'
@@ -43,10 +41,6 @@ export const crusts: { id: string; name: string; price: number }[] = [
   { id: 'chocolate', name: 'Recheada com chocolate', price: 14 },
 ]
 
-const tomato = '#c8402a'
-const cream = '#f3d9a4'
-const mozz = '#f7e7b6'
-
 export const items: Item[] = [
   {
     id: 'margherita',
@@ -55,7 +49,7 @@ export const items: Item[] = [
     description: 'Molho de tomate italiano, muçarela, tomate fresco e manjericão.',
     prices: { broto: 36, media: 52, grande: 64 },
     tag: 'Vegetariana',
-    art: { sauce: tomato, cheese: mozz, toppings: [{ color: '#d9493a', shape: 'slice' }, { color: '#3f8a3a', shape: 'leaf' }] },
+    photo: '/fotos/margherita.webp',
   },
   {
     id: 'calabresa',
@@ -64,7 +58,7 @@ export const items: Item[] = [
     description: 'Calabresa fatiada, cebola roxa, muçarela e orégano.',
     prices: { broto: 36, media: 52, grande: 64 },
     tag: 'Mais pedida',
-    art: { sauce: tomato, cheese: mozz, toppings: [{ color: '#a8352b', shape: 'slice' }, { color: '#9b5c9e', shape: 'strip' }] },
+    photo: '/fotos/calabresa.webp',
   },
   {
     id: 'portuguesa',
@@ -72,7 +66,7 @@ export const items: Item[] = [
     name: 'Portuguesa',
     description: 'Presunto, ovo, cebola, ervilha, azeitona preta e muçarela.',
     prices: { broto: 39, media: 56, grande: 69 },
-    art: { sauce: tomato, cheese: mozz, toppings: [{ color: '#e9a3a0', shape: 'strip' }, { color: '#f4c430', shape: 'dot' }, { color: '#2b2b2b', shape: 'dot' }, { color: '#6aa84f', shape: 'dot' }] },
+    photo: '/fotos/portuguesa.webp',
   },
   {
     id: 'frango-catupiry',
@@ -81,7 +75,7 @@ export const items: Item[] = [
     description: 'Frango desfiado temperado, catupiry original e milho.',
     prices: { broto: 39, media: 56, grande: 69 },
     tag: 'Mais pedida',
-    art: { sauce: tomato, cheese: cream, toppings: [{ color: '#d6a35c', shape: 'strip' }, { color: '#fff4dc', shape: 'dot' }, { color: '#f2c12e', shape: 'dot' }] },
+    photo: '/fotos/frango-catupiry.webp',
   },
   {
     id: 'quatro-queijos',
@@ -90,7 +84,7 @@ export const items: Item[] = [
     description: 'Muçarela, provolone, gorgonzola e parmesão.',
     prices: { broto: 41, media: 59, grande: 72 },
     tag: 'Vegetariana',
-    art: { sauce: cream, cheese: '#f5dd9a', toppings: [{ color: '#fff6e0', shape: 'dot' }, { color: '#9fb6c9', shape: 'dot' }, { color: '#e8b04b', shape: 'dot' }] },
+    photo: '/fotos/quatro-queijos.webp',
   },
   {
     id: 'napolitana',
@@ -99,7 +93,7 @@ export const items: Item[] = [
     description: 'Muçarela, tomate em rodelas, parmesão e alho frito.',
     prices: { broto: 37, media: 54, grande: 66 },
     tag: 'Vegetariana',
-    art: { sauce: tomato, cheese: mozz, toppings: [{ color: '#d9493a', shape: 'slice' }, { color: '#e8c27a', shape: 'dot' }] },
+    photo: '/fotos/napolitana.webp',
   },
   {
     id: 'fornalha',
@@ -108,7 +102,7 @@ export const items: Item[] = [
     description: 'Linguiça artesanal, cebola caramelizada, pimenta biquinho e muçarela de búfala.',
     prices: { broto: 46, media: 66, grande: 82 },
     tag: 'Nova',
-    art: { sauce: tomato, cheese: mozz, toppings: [{ color: '#9c3d2c', shape: 'slice' }, { color: '#b9792f', shape: 'strip' }, { color: '#e64b2a', shape: 'dot' }] },
+    photo: '/fotos/fornalha.webp',
   },
   {
     id: 'carne-seca',
@@ -116,7 +110,7 @@ export const items: Item[] = [
     name: 'Carne seca com abóbora',
     description: 'Carne seca desfiada, creme de abóbora, catupiry e cebolinha.',
     prices: { broto: 48, media: 69, grande: 85 },
-    art: { sauce: '#e58e2f', cheese: cream, toppings: [{ color: '#7a3b25', shape: 'strip' }, { color: '#4f9a3c', shape: 'leaf' }] },
+    photo: '/fotos/carne-seca.webp',
   },
   {
     id: 'parma',
@@ -124,7 +118,7 @@ export const items: Item[] = [
     name: 'Parma com rúcula',
     description: 'Presunto de parma, rúcula, tomate seco e lascas de parmesão.',
     prices: { broto: 49, media: 72, grande: 89 },
-    art: { sauce: tomato, cheese: mozz, toppings: [{ color: '#d97b7b', shape: 'strip' }, { color: '#3d7a2f', shape: 'leaf' }, { color: '#9e2f22', shape: 'dot' }] },
+    photo: '/fotos/parma.webp',
   },
   {
     id: 'brigadeiro',
@@ -132,7 +126,7 @@ export const items: Item[] = [
     name: 'Brigadeiro',
     description: 'Chocolate ao leite, granulado e um toque de flor de sal.',
     prices: { broto: 34, media: 49, grande: 59 },
-    art: { sauce: '#5a3220', cheese: '#6b3d26', toppings: [{ color: '#2e1a10', shape: 'dot' }, { color: '#3a2216', shape: 'dot' }] },
+    photo: '/fotos/brigadeiro.webp',
   },
   {
     id: 'romeu-julieta',
@@ -140,7 +134,7 @@ export const items: Item[] = [
     name: 'Romeu e Julieta',
     description: 'Goiabada cascão derretida com queijo minas.',
     prices: { broto: 34, media: 49, grande: 59 },
-    art: { sauce: '#f6efdc', cheese: '#fbf5e4', toppings: [{ color: '#b0283a', shape: 'slice' }, { color: '#fffaf0', shape: 'dot' }] },
+    photo: '/fotos/romeu-julieta.webp',
   },
   {
     id: 'banana-canela',
@@ -148,7 +142,7 @@ export const items: Item[] = [
     name: 'Banana com canela',
     description: 'Banana caramelizada, canela, açúcar e leite condensado.',
     prices: { broto: 32, media: 46, grande: 56 },
-    art: { sauce: '#f4e4bc', cheese: '#f8ecc8', toppings: [{ color: '#efd27a', shape: 'slice' }, { color: '#8a5a2b', shape: 'dot' }] },
+    photo: '/fotos/banana-canela.webp',
   },
   { id: 'guarana-2l', category: 'bebidas', name: 'Guaraná 2 L', description: 'Garrafa gelada.', price: 14 },
   { id: 'coca-2l', category: 'bebidas', name: 'Refrigerante de cola 2 L', description: 'Garrafa gelada.', price: 15 },

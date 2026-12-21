@@ -68,7 +68,7 @@ function ItemForm({ item, onClose, onAdded }: { item: Item; onClose: () => void;
     <div className="item-form">
       <div className="item-hero">
         {isPizza ? (
-          <PizzaArt flavors={(flavors ?? [item.id]).map(itemById)} size={168} />
+          <PizzaArt flavors={(flavors ?? [item.id]).map(itemById)} size={200} eager />
         ) : null}
         <p className="muted">{item.description}</p>
       </div>

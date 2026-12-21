@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Beer, Clock, CupSoda, GlassWater, MapPin, Search, ShoppingBag, Wine } from 'lucide-react'
+import { photoCredits } from '../data/credits'
 import { categories, items, shop, type Item } from '../data/menu'
 import { brl, lineUnitPrice, openState, priceOf, useStore } from '../lib/store'
 import { Checkout } from './Checkout'
@@ -10,7 +11,7 @@ import { Sheet } from './Sheet'
 const drinkIcon: Record<string, typeof Beer> = { cerveja: Beer, agua: GlassWater, 'suco-uva': Wine }
 
 function Thumb({ item }: { item: Item }) {
-  if (item.art) return <PizzaArt flavors={[item]} size={88} />
+  if (item.photo) return <PizzaArt flavors={[item]} size={88} />
   const Icon = drinkIcon[item.id] ?? CupSoda
   return (
     <span className="drink-thumb">
@@ -98,7 +99,7 @@ export function Menu() {
 
       <header className="shop-head">
         <div className="cover" aria-hidden="true">
-          <PizzaArt flavors={[items[0], items[1]]} size={340} />
+          <img src="/fotos/capa.webp" alt="" width={1600} height={560} />
         </div>
         <div className="shop-info wrap">
           <div className="logo" aria-hidden="true">
@@ -193,6 +194,24 @@ export function Menu() {
               .
             </p>
             <p className="muted">Ter a dom, das 18h às 23h. Segunda fechado. Cupons para testar: PRIMEIRA10 e FORNALHA15.</p>
+            <details className="credits">
+              <summary>Fotos: Wikimedia Commons, de outras pizzarias, só para ilustrar os sabores</summary>
+              <ul>
+                {photoCredits.map((c) => (
+                  <li key={c.what}>
+                    {c.what}:{' '}
+                    <a href={c.source} target="_blank" rel="noreferrer">
+                      {c.author}
+                    </a>
+                    ,{' '}
+                    <a href={c.licenseUrl} target="_blank" rel="noreferrer">
+                      {c.license}
+                    </a>
+                    {c.license === 'CC0' ? '' : ', recortada'}
+                  </li>
+                ))}
+              </ul>
+            </details>
           </footer>
         </main>
 
